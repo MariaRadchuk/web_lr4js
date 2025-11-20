@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { HeaderComponent } from './header/header';
+import { AnimalFormComponent } from './animal-form/animal-form';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [HeaderComponent, AnimalFormComponent],
+  template: `
+    <app-header></app-header>
+    <app-animal-form></app-animal-form>
+  `
 })
-export class App {
-  protected readonly title = signal('laba9');
-}
+export class AppComponent { }
